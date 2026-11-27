@@ -68,7 +68,8 @@ main{max-width:720px;margin:0 auto}
 }
 .footer p{margin:0 0 14px}
 .f-big{font-size:22px}
-.f-tel{font-size:34px;font-weight:700;text-decoration:none;letter-spacing:.05em}
+.f-tel{display:inline-flex;align-items:center;gap:10px;font-size:32px;font-weight:700;text-decoration:none;letter-spacing:.05em;border:3px solid var(--cream);border-radius:14px;padding:8px 18px}
+.f-tel:active{background:var(--cream);color:var(--brown)}
 .f-desc{font-size:18px}
 .f-desc strong{font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .f-love{font-size:17px;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid rgba(254,241,209,.4);padding-top:16px;margin-top:6px}
