@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Maizal — Antojitos mexicanos caseros</title>
+<meta name="description" content="Menú y pedidos de El Maizal. Antojitos mexicanos caseros. Pide por WhatsApp: 415 215 7489.">
+<meta name="theme-color" content="#772912">
+<link rel="icon" href="i-elote.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo" role="img" aria-label="El Maizal — Antojitos mexicanos caseros">
+    <img class="logo-img" src="el-maizal.jpg" alt="">
+    <!-- Tapa la "i" original con el color de fondo y pone el elote encima -->
+    <span class="logo-cover" aria-hidden="true"></span>
+    <img class="logo-i" src="i-elote.svg" alt="">
+  </div>
+</header>
+
+<nav class="cats" aria-label="Categorías">
+  <a href="#antojitos">Antojitos</a>
+  <a href="#guisos">Guisos</a>
+  <a href="#fuertes">Platillos fuertes</a>
+  <a href="#bebidas">Bebidas</a>
+</nav>
+
+<main>
+  <div id="menu"></div>
+</main>
+
+<footer class="footer">
+  <p class="f-big">Pedidos por WhatsApp</p>
+  <p><a class="f-tel" href="https://wa.me/524152157489">415 215 7489</a></p>
+  <p class="f-desc"><strong>Maestros, estudiantes y doctores:</strong><br>10%, 15% o 20% de descuento dependiendo del día</p>
+  <p class="f-love">Comida con corazón · Ayudando a nuestra comunidad</p>
+</footer>
+
+<!-- Barra del carrito -->
+<button id="cartBar" class="cart-bar" hidden>
+  <span class="cb-count" id="cbCount">0</span>
+  <span class="cb-label">Ver mi pedido</span>
+  <span class="cb-total" id="cbTotal">$0</span>
+</button>
+
+<!-- Opciones -->
+<dialog id="optDialog" class="sheet">
+  <form method="dialog" id="optForm">
+    <h3 id="optTitle"></h3>
+    <p class="muted" id="optHint"></p>
+    <div id="optChoices" class="choices"></div>
+    <div class="row-btns">
+      <button type="button" class="btn ghost" id="optCancel">Cancelar</button>
+      <button type="submit" class="btn" id="optOk">Agregar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Carrito -->
+<dialog id="cartDialog" class="sheet big">
+  <div class="sheet-head">
+    <h3>Mi pedido</h3>
+    <button type="button" class="close" id="cartClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div id="cartEmpty" class="muted" hidden>Tu pedido está vacío.</div>
+  <ul id="cartList" class="cart-list"></ul>
+  <div class="total-row"><span>Total</span><strong id="cartTotal">$0</strong></div>
+
+  <form id="orderForm" novalidate>
+    <label for="fName">Tu nombre</label>
+    <input id="fName" name="name" type="text" autocomplete="name" placeholder="Nombre">
+
+    <fieldset>
+      <legend>¿Cómo lo quieres?</legend>
+      <label class="radio"><input type="radio" name="delivery" value="Recoger" checked> Para recoger</label>
+      <label class="radio"><input type="radio" name="delivery" value="A domicilio"> A domicilio</label>
+    </fieldset>
+
+    <div id="addrWrap" hidden>
+      <label for="fAddr">Dirección</label>
+      <textarea id="fAddr" name="address" rows="2" autocomplete="street-address" placeholder="Calle, número, colonia, referencias"></textarea>
+    </div>
+
+    <label for="fComments">Comentarios (opcional)</label>
+    <textarea id="fComments" name="comments" rows="2" placeholder="Sin cebolla, poco picante…"></textarea>
+
+    <p class="error" id="formError" role="alert" hidden></p>
+    <button type="submit" class="btn wa" id="sendBtn">Enviar pedido por WhatsApp</button>
+    <button type="button" class="link" id="clearBtn">Vaciar pedido</button>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
