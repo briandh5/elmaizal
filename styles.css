@@ -9,7 +9,6 @@ html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100
 body{
   margin:0;background:var(--cream);color:var(--brown);
   font-family:'Oswald',system-ui,sans-serif;font-weight:300;font-size:18px;line-height:1.35;
-  padding-bottom:90px;
 }
 h1,h2,h3,legend,.btn,.cats a,.f-big{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 button,input,textarea{font:inherit;color:inherit}
@@ -151,4 +150,19 @@ label.radio input{accent-color:var(--cream);width:20px;height:20px}
   .items,.guisos{padding-left:0;padding-right:0}
   .section-band{border-radius:10px;margin-left:16px;margin-right:16px}
   .items,.guisos{padding-left:16px;padding-right:16px}
+}
+
+/* Escritorio: más ancho, menú en dos columnas, sin barra de categorías */
+@media (min-width:900px){
+  .cats{display:none}
+  .hero{padding-top:36px;padding-bottom:12px}
+  .logo{max-width:820px}
+  main{max-width:1180px;padding:0 24px}
+  #menu{column-count:2;column-gap:40px}
+  #menu section{break-inside:avoid;margin-bottom:32px}
+  .section-band,.items,.guisos{margin-left:0;margin-right:0}
+  .section-band{margin-top:0}
+  .items,.guisos{padding-left:0;padding-right:0}
+  .footer{padding-bottom:120px}
+  .cart-bar{max-width:640px}
 }
