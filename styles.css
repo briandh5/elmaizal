@@ -69,15 +69,16 @@ main{max-width:720px;margin:0 auto}
 
 /* Pie */
 .footer{
-  background:var(--brown);color:var(--cream);margin-top:40px;padding:32px 20px 110px;text-align:center;
+  background:var(--brown);color:var(--cream);margin-top:40px;padding:44px 20px 28px;text-align:center;
 }
-.footer p{margin:0 0 14px}
+.footer p{margin:0 0 22px}
+body.has-cart .footer{padding-bottom:104px}
 .f-big{font-size:22px}
 .f-tel{display:inline-flex;align-items:center;gap:10px;font-size:32px;font-weight:700;text-decoration:none;letter-spacing:.05em;border:3px solid var(--cream);border-radius:14px;padding:8px 18px}
 .f-tel:active{background:var(--cream);color:var(--brown)}
 .f-desc{font-size:18px}
 .f-desc strong{font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-.f-love{font-size:17px;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid rgba(254,241,209,.4);padding-top:16px;margin-top:6px}
+.f-love{font-size:17px;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid rgba(254,241,209,.4);padding-top:16px;margin-top:34px;margin-bottom:0}
 
 /* Barra carrito */
 .cart-bar{
@@ -169,6 +170,6 @@ label.radio input{accent-color:var(--cream);width:20px;height:20px}
   .section-band,.items,.guisos,.guiso-error{margin-left:0;margin-right:0}
   .section-band{margin-top:0}
   .items,.guisos{padding-left:0;padding-right:0}
-  .footer{padding-bottom:120px}
+  body.has-cart .footer{padding-bottom:110px}
   .cart-bar{max-width:640px}
 }

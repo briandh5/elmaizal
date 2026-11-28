@@ -150,6 +150,7 @@
   function renderCart() {
     var n = count();
     $('cartBar').hidden = n === 0 && !cartDialog.open;
+    document.body.classList.toggle('has-cart', n > 0);
     $('cbCount').textContent = n;
     $('cbTotal').textContent = money(total());
     $('cartTotal').textContent = money(total());
