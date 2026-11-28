@@ -23,13 +23,11 @@ a{color:inherit}
 
 /* Categorías */
 .cats{
-  position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;
-  padding:10px 16px;background:var(--cream);border-bottom:2px solid var(--brown);
-  scrollbar-width:none;
+  position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  padding:8px 10px;background:var(--cream);border-bottom:2px solid var(--brown);
 }
-.cats::-webkit-scrollbar{display:none}
 .cats a{
-  flex:none;text-decoration:none;font-size:15px;padding:8px 14px;border:2px solid var(--brown);border-radius:999px;
+  text-decoration:none;text-align:center;font-size:14px;padding:6px 2px;border:2px solid var(--brown);border-radius:999px;white-space:nowrap;
 }
 .cats a:active{background:var(--brown);color:var(--cream)}
 
