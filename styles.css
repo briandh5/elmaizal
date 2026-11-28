@@ -83,7 +83,7 @@ body.has-cart .footer{padding-bottom:104px}
 .poster{
   --teal:#2f9e9a;--red:#df4b2c;--forest:#1f6b3a;--cream:#fbeed0;--yellow:#f2c53d;
   position:relative;container-type:inline-size;max-width:560px;margin:38px auto 0;
-  background:var(--teal);border:9px solid var(--red);box-shadow:inset 0 0 0 2px #1f5f45;
+  background:var(--teal);border:3px solid #1f5f45;border-radius:26px;
   overflow:hidden;text-align:center;
 }
 .poster::after{
