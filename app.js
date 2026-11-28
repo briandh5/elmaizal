@@ -19,8 +19,7 @@
         option: { title: '¿Cómo las quieres?', choices: ['Fritas', 'Normales'] } }
     ]},
     { id: 'guisos', title: 'Guisos de la casa', note: 'Incluyen arroz, frijoles y tortillas', guisos: true, items: [
-      { id: 'guiso', name: 'Guiso de la casa', price: 99, desc: 'Con arroz, frijoles y tortillas',
-        option: { title: 'Elige tu guiso', choices: GUISOS } }
+      { id: 'guiso', name: 'Guiso de la casa', price: 99, desc: 'Con arroz, frijoles y tortillas', pickGuiso: true }
     ]},
     { id: 'fuertes', title: 'Platillos fuertes', items: [
       { id: 'chilaquiles', name: 'Chilaquiles con pollo', price: 99,
@@ -76,8 +75,9 @@
       html += '<section id="' + cat.id + '"><div class="section-band"><h2>' + esc(cat.title) + '</h2>' +
         (cat.note ? '<p>' + esc(cat.note) + '</p>' : '') + '</div>';
       if (cat.guisos) {
-        html += '<ul class="guisos" aria-label="Guisos disponibles">' +
-          GUISOS.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>';
+        html += '<ul class="guisos" id="guisoChips" aria-label="Elige tu guiso">' +
+          GUISOS.map(function (g) { return '<li><button type="button" class="chip" data-guiso="' + esc(g) + '" aria-pressed="false">' + esc(g) + '</button></li>'; }).join('') + '</ul>' +
+          '<p class="guiso-error" id="guisoError" role="alert" hidden>Seleccione una opción</p>';
       }
       html += '<ul class="items">';
       cat.items.forEach(function (it) {
@@ -114,10 +114,24 @@
     toast('Agregado: ' + byId[id].name + (opt ? ' (' + opt + ')' : ''));
   }
 
+  var selectedGuiso = '';
   $('menu').addEventListener('click', function (e) {
+    var chip = e.target.closest('[data-guiso]');
+    if (chip) {
+      selectedGuiso = chip.getAttribute('data-guiso');
+      document.querySelectorAll('[data-guiso]').forEach(function (c) {
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      $('guisoError').hidden = true;
+      return;
+    }
     var b = e.target.closest('[data-add]'); if (!b) return;
     var item = byId[b.getAttribute('data-add')];
-    if (item.option) askOption(item); else addToCart(item.id, '');
+    if (item.pickGuiso) {
+      if (!selectedGuiso) { $('guisoError').hidden = false; return; }
+      addToCart(item.id, selectedGuiso);
+    } else if (item.option) askOption(item);
+    else addToCart(item.id, '');
   });
   $('optForm').addEventListener('submit', function (e) {
     e.preventDefault();

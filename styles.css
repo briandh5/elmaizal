@@ -48,7 +48,15 @@ main{max-width:720px;margin:0 auto}
 .item .price{grid-column:1;font-weight:700;font-size:19px}
 .item .add{grid-row:1 / span 3;grid-column:2}
 .guisos{padding:14px 16px 0;margin:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.guisos li{border:1.5px solid var(--brown);border-radius:999px;padding:4px 12px;font-size:16px}
+.guisos .chip{
+  background:transparent;border:2px solid var(--brown);border-radius:999px;padding:7px 14px;min-height:40px;
+  font-size:17px;font-weight:300;cursor:pointer;
+}
+.guisos .chip[aria-pressed=true]{background:var(--brown);color:var(--cream);font-weight:400}
+.guiso-error{
+  margin:10px 16px 0;padding:8px 12px;background:#fff;border:2px solid #b00020;color:#b00020;border-radius:8px;font-weight:400;
+}
+.guiso-error[hidden]{display:none}
 
 .btn{
   background:var(--brown);color:var(--cream);border:2px solid var(--brown);border-radius:10px;
@@ -158,7 +166,7 @@ label.radio input{accent-color:var(--cream);width:20px;height:20px}
   main{max-width:1180px;padding:0 24px}
   #menu{column-count:2;column-gap:40px}
   #menu section{break-inside:avoid;margin-bottom:32px}
-  .section-band,.items,.guisos{margin-left:0;margin-right:0}
+  .section-band,.items,.guisos,.guiso-error{margin-left:0;margin-right:0}
   .section-band{margin-top:0}
   .items,.guisos{padding-left:0;padding-right:0}
   .footer{padding-bottom:120px}
