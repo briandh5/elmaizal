@@ -76,17 +76,6 @@ main{max-width:720px;margin:0 auto}
 .badge.pop{animation:pop .3s ease-out}
 @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.badge.pop{animation:none}}
-.guisos{padding:14px 16px 0;margin:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.guisos .chip{
-  background:transparent;border:2px solid var(--brown);border-radius:999px;padding:7px 14px;min-height:40px;
-  font-size:17px;font-weight:300;cursor:pointer;
-}
-.guisos .chip[aria-pressed=true]{background:var(--brown);color:var(--cream);font-weight:400}
-.guiso-error{
-  margin:10px 16px 0;padding:8px 12px;background:#fff;border:2px solid #b00020;color:#b00020;border-radius:8px;font-weight:400;
-}
-.guiso-error[hidden]{display:none}
-
 .btn{
   background:var(--brown);color:var(--cream);border:2px solid var(--brown);border-radius:10px;
   min-height:46px;padding:8px 18px;font-size:16px;cursor:pointer;
@@ -209,9 +198,9 @@ label.radio input{accent-color:var(--cream);width:20px;height:20px}
 
 @media (min-width:600px){
   dialog.sheet{margin:auto;border-radius:18px}
-  .items,.guisos{padding-left:0;padding-right:0}
+  .items{padding-left:0;padding-right:0}
   .section-band{border-radius:10px;margin-left:16px;margin-right:16px}
-  .items,.guisos{padding-left:16px;padding-right:16px}
+  .items{padding-left:16px;padding-right:16px}
 }
 
 /* Escritorio: más ancho, menú en dos columnas, sin barra de categorías */
@@ -222,9 +211,9 @@ label.radio input{accent-color:var(--cream);width:20px;height:20px}
   main{max-width:1180px;padding:0 24px}
   #menu{column-count:2;column-gap:40px}
   #menu section{break-inside:avoid;margin-bottom:32px}
-  .section-band,.items,.guisos,.guiso-error{margin-left:0;margin-right:0}
+  .section-band,.items{margin-left:0;margin-right:0}
   .section-band{margin-top:0}
-  .items,.guisos{padding-left:0;padding-right:0}
+  .items{padding-left:0;padding-right:0}
   body.has-cart .footer{padding-bottom:110px}
   .cart-bar{max-width:640px}
 }

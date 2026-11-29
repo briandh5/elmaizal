@@ -18,9 +18,9 @@
       { id: 'quesadillas', name: 'Quesadillas', price: 29,
         option: { title: '¿Cómo las quieres?', choices: ['Fritas', 'Normales'] } }
     ]},
-    { id: 'guisos', title: 'Guisos de la casa', note: 'Incluyen arroz, frijoles y tortillas', guisos: true, items: [
-      { id: 'guiso', name: 'Guiso de la casa', price: 99, desc: 'Con arroz, frijoles y tortillas', pickGuiso: true }
-    ]},
+    { id: 'guisos', title: 'Guisos de la casa', note: 'Todos incluyen arroz, frijoles y tortillas', items: GUISOS.map(function (g, i) {
+      return { id: 'guiso' + i, name: g, cartName: 'Guiso: ' + g, price: 99 };
+    })},
     { id: 'fuertes', title: 'Platillos fuertes', items: [
       { id: 'chilaquiles', name: 'Chilaquiles con pollo', price: 99,
         option: { title: '¿Cómo los quieres?', choices: ['Rojos', 'Verdes'] } },
@@ -60,6 +60,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return '$' + n; };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function label(it) { return it.cartName || it.name; }
   function total() { return state.cart.reduce(function (t, l) { return t + byId[l.id].price * l.qty; }, 0); }
   function count() { return state.cart.reduce(function (t, l) { return t + l.qty; }, 0); }
   var toastTimer;
@@ -74,11 +75,6 @@
     MENU.forEach(function (cat) {
       html += '<section id="' + cat.id + '"><div class="section-band"><h2>' + esc(cat.title) + '</h2>' +
         (cat.note ? '<p>' + esc(cat.note) + '</p>' : '') + '</div>';
-      if (cat.guisos) {
-        html += '<ul class="guisos" id="guisoChips" aria-label="Elige tu guiso">' +
-          GUISOS.map(function (g) { return '<li><button type="button" class="chip" data-guiso="' + esc(g) + '" aria-pressed="false">' + esc(g) + '</button></li>'; }).join('') + '</ul>' +
-          '<p class="guiso-error" id="guisoError" role="alert" hidden>Seleccione una opción</p>';
-      }
       html += '<ul class="items">';
       cat.items.forEach(function (it) {
         html += '<li class="item"><span class="name">' + esc(it.name) + '</span>' +
@@ -115,34 +111,20 @@
     if (line) line.qty++;
     else state.cart.push({ id: id, opt: opt || '', qty: 1, note: '' });
     save(); renderCart();
-    toast('Agregado: ' + byId[id].name + (opt ? ' (' + opt + ')' : ''));
+    toast('Agregado: ' + label(byId[id]) + (opt ? ' (' + opt + ')' : ''));
   }
 
-  var selectedGuiso = '';
   $('menu').addEventListener('click', function (e) {
-    var chip = e.target.closest('[data-guiso]');
-    if (chip) {
-      selectedGuiso = chip.getAttribute('data-guiso');
-      document.querySelectorAll('[data-guiso]').forEach(function (c) {
-        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
-      });
-      $('guisoError').hidden = true;
-      return;
-    }
     var del = e.target.closest('[data-del]');
     if (del) {
       var did = del.getAttribute('data-del');
       state.cart = state.cart.filter(function (l) { return l.id !== did; });
-      save(); renderCart(); toast('Quitado: ' + byId[did].name);
+      save(); renderCart(); toast('Quitado: ' + label(byId[did]));
       return;
     }
     var b = e.target.closest('[data-add]'); if (!b) return;
     var item = byId[b.getAttribute('data-add')];
-    if (item.pickGuiso) {
-      if (!selectedGuiso) { $('guisoError').hidden = false; return; }
-      addToCart(item.id, selectedGuiso);
-    } else if (item.option) askOption(item);
-    else addToCart(item.id, '');
+    if (item.option) askOption(item); else addToCart(item.id, '');
   });
   $('optForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -156,7 +138,7 @@
   // ---------- carrito ----------
   var cartDialog = $('cartDialog');
 
-  function lineLabel(l) { return byId[l.id].name + (l.opt ? ' (' + l.opt + ')' : ''); }
+  function lineLabel(l) { return label(byId[l.id]) + (l.opt ? ' (' + l.opt + ')' : ''); }
 
   function refreshBadges() {
     document.querySelectorAll('[data-act-id]').forEach(function (a) {
@@ -184,7 +166,7 @@
 
     $('cartList').innerHTML = state.cart.map(function (l, i) {
       var it = byId[l.id];
-      return '<li data-i="' + i + '"><div class="ci-top"><span class="nm">' + esc(it.name) + '</span><span class="sub">' + money(it.price * l.qty) + '</span></div>' +
+      return '<li data-i="' + i + '"><div class="ci-top"><span class="nm">' + esc(label(it)) + '</span><span class="sub">' + money(it.price * l.qty) + '</span></div>' +
         (l.opt ? '<div class="ci-opt">' + esc(l.opt) + ' · ' + money(it.price) + ' c/u</div>' : '<div class="ci-opt">' + money(it.price) + ' c/u</div>') +
         '<div class="ci-ctrl"><div class="qty"><button type="button" data-act="dec" aria-label="Quitar uno">−</button><span>' + l.qty +
         '</span><button type="button" data-act="inc" aria-label="Agregar uno">+</button></div>' +
@@ -247,7 +229,7 @@
     L.push('', '*Productos:*');
     state.cart.forEach(function (l) {
       var it = byId[l.id];
-      L.push('• ' + l.qty + ' x ' + it.name + (l.opt ? ' (' + l.opt + ')' : '') + ' — ' + money(it.price * l.qty));
+      L.push('• ' + l.qty + ' x ' + label(it) + (l.opt ? ' (' + l.opt + ')' : '') + ' — ' + money(it.price * l.qty));
       if (l.note.trim()) L.push('   Nota: ' + l.note.trim());
     });
     L.push('', '*Total: ' + money(total()) + '*');
