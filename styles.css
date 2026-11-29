@@ -59,7 +59,23 @@ main{max-width:720px;margin:0 auto}
 .item .name{font-size:21px;line-height:1.15}
 .item .opts{font-size:15px;opacity:.85}
 .item .price{grid-column:1;font-weight:700;font-size:19px}
-.item .add{grid-row:1 / span 3;grid-column:2}
+.item .act{grid-row:1 / span 3;grid-column:2;display:flex;align-items:center;gap:10px}
+.addwrap{position:relative;display:inline-block}
+.trash{
+  width:46px;height:46px;display:grid;place-items:center;background:transparent;color:var(--brown);
+  border:2px solid var(--brown);border-radius:10px;cursor:pointer;padding:0;
+}
+.trash[hidden]{display:none}
+.trash:active{background:var(--brown);color:var(--cream)}
+.badge{
+  position:absolute;top:-9px;right:-9px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;
+  background:var(--cream);color:var(--brown);border:2px solid var(--brown);
+  font-weight:700;font-size:14px;line-height:20px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.2);
+}
+.badge[hidden]{display:none}
+.badge.pop{animation:pop .3s ease-out}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.badge.pop{animation:none}}
 .guisos{padding:14px 16px 0;margin:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .guisos .chip{
   background:transparent;border:2px solid var(--brown);border-radius:999px;padding:7px 14px;min-height:40px;

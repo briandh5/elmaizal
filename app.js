@@ -85,7 +85,11 @@
           (it.desc ? '<span class="opts">' + esc(it.desc) + '</span>' : '') +
           (it.option && !it.desc ? '<span class="opts">' + esc(it.option.choices.length <= 3 ? it.option.choices.join(' · ') : 'Elige tu guiso') + '</span>' : '') +
           '<span class="price">' + money(it.price) + '</span>' +
-          '<button class="btn add" data-add="' + it.id + '" aria-label="Agregar ' + esc(it.name) + '">Agregar</button></li>';
+          '<span class="act" data-act-id="' + it.id + '">' +
+          '<button type="button" class="trash" data-del="' + it.id + '" aria-label="Quitar ' + esc(it.name) + ' del pedido" hidden>' +
+          '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>' +
+          '<span class="addwrap"><button class="btn add" data-add="' + it.id + '" aria-label="Agregar ' + esc(it.name) + '">Agregar</button>' +
+          '<span class="badge" hidden aria-hidden="true">0</span></span></span></li>';
       });
       html += '</ul></section>';
     });
@@ -125,6 +129,13 @@
       $('guisoError').hidden = true;
       return;
     }
+    var del = e.target.closest('[data-del]');
+    if (del) {
+      var did = del.getAttribute('data-del');
+      state.cart = state.cart.filter(function (l) { return l.id !== did; });
+      save(); renderCart(); toast('Quitado: ' + byId[did].name);
+      return;
+    }
     var b = e.target.closest('[data-add]'); if (!b) return;
     var item = byId[b.getAttribute('data-add')];
     if (item.pickGuiso) {
@@ -147,7 +158,20 @@
 
   function lineLabel(l) { return byId[l.id].name + (l.opt ? ' (' + l.opt + ')' : ''); }
 
+  function refreshBadges() {
+    document.querySelectorAll('[data-act-id]').forEach(function (a) {
+      var id = a.getAttribute('data-act-id');
+      var q = state.cart.reduce(function (t, l) { return l.id === id ? t + l.qty : t; }, 0);
+      var badge = a.querySelector('.badge'), trash = a.querySelector('.trash');
+      var prev = +badge.textContent;
+      badge.textContent = q; badge.hidden = q === 0; trash.hidden = q === 0;
+      a.querySelector('.add').classList.toggle('in-cart', q > 0);
+      if (q > prev) { badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop'); }
+    });
+  }
+
   function renderCart() {
+    refreshBadges();
     var n = count();
     $('cartBar').hidden = n === 0 && !cartDialog.open;
     document.body.classList.toggle('has-cart', n > 0);
